@@ -1,5 +1,5 @@
 // Child class should be replaceable with parent class without breaking behavior.
-// Subclasses should not break parent class behavior.
+// child class / Subclasses should not break parent class behavior.
 
 // ❌ Bad Example
 class Bird{
