@@ -119,12 +119,35 @@ function add(a: number, b: number): number {
 ```
 
 ### Contextual typing
+- Contextual typing is a feature in TypeScript where TypeScript automatically determines the type of a variable or parameter based on the context in which it is used.
+
+- In simple words: TypeScript understands the type from its surrounding code, so you don't need to explicitly define it.
+``` ts
+const numbers: number[] = [10, 20, 30];
+
+numbers.forEach((num) => {
+    console.log(num.toFixed(2));
+});
+```
+We explicitly defined numbers as number[].\
+TypeScript automatically infers that num is a number.\
+We don't need to write (num: number).
 
 ``` ts
 const names = ["Asha", "Ravi"];
 names.forEach((name) => console.log(name.toUpperCase()));
 // name is inferred as string
 ```
+- If an interviewer asks "What is Contextual Typing in TypeScript?", you can answer:
+
+- "Contextual typing is a feature in TypeScript where the compiler automatically determines the type of an expression based on its surrounding context. For example, when using an event listener, TypeScript automatically identifies the event parameter as MouseEvent without explicitly declaring its type. It helps reduce unnecessary type annotations and improves code readability."
+
+### Contextual Typing vs Type Inference
+
+| Contextual Typing | Type Inference |
+|---|---|
+| Type is determined from surrounding context. | Type is automatically determined from assigned values. |
+| Example: Event callback parameter. | Example: Variable initialization. |
 
 ### Structural typing
 
@@ -209,11 +232,26 @@ const settings = {
 `as const` does not freeze the object at runtime.
 
 ### Type widening
+- Type widening is a process in TypeScript where a specific literal type is automatically converted into a more general type.
+- In simple words: TypeScript converts a specific value type into a broader type so that the variable can hold other values of the same general type.
 
 ``` ts
 let state = "loading";       // string
 const fixedState = "loading"; // "loading"
+
+let username = "Rishikesh";
+const city = "Bangalore";
+
+username = "Rahul"; // Allowed
+// city = "Mumbai"; // Error
+
 ```
+
+| Variable | Inferred type | Reason |
+| --- | --- | --- |
+| `let username` | `string` | Type widening |
+| `const city` | `"Bangalore"` | `const` preserves the literal type because the variable cannot be reassigned |
+
 
 ### Interview questions
 
