@@ -4,8 +4,8 @@
 const slow = new Promise(r => setTimeout(() => r('slow'), 2000));
 const fast = new Promise(r => setTimeout(() => r('fast'), 500)); 
 
-Promise.race([slow, fast])
-.then(console.log); // 'fast'
+// Promise.race([slow, fast])
+// .then(console.log); // 'fast'
 
 
 
@@ -16,4 +16,32 @@ Promise.race([slow, fast])
 const p1 = Promise.reject('err1'); 
 const p2 = Promise.reject('err2'); 
 const p3 = Promise.resolve('success'); 
-Promise.any([p1, p2, p3]).then(v => console.log(v)); // 'success'
+// Promise.any([p1, p2, p3]).then(v => console.log(v)); // 'success'
+
+
+
+
+
+
+
+// PENDING
+const pendingPromise = new Promise((resolve, reject) => {
+    // Neither resolve nor reject is called
+});
+
+// FULFILLED (SUCCESS)
+const successPromise = new Promise((resolve, reject) => {
+    resolve("Data fetched successfully!");
+});
+
+// REJECTED (FAILED)
+const failedPromise = new Promise((resolve, reject) => {
+    reject("Something went wrong!");
+});
+
+// Check all three
+pendingPromise.then(console.log).catch(console.error);
+
+successPromise.then(console.log).catch(console.error);
+
+failedPromise.then(console.log).catch(console.error);

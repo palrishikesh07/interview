@@ -32,3 +32,38 @@ else {
 
 
 }
+
+
+test()
+
+function test(){
+    console.log("jo")
+}
+
+console.log(a)//undedine
+
+var a=10
+
+
+console.log(b) // TDZ (Unreference error)
+
+let b=10
+
+
+setTimeout(() => console.log("timeout"), 0);
+
+(async () => {
+  console.log("start");
+  await null;
+  console.log("after await");
+})();
+
+console.log("end");
+
+
+
+(async () => {
+  console.log("start");
+  await Promise.resolve().then(() => console.log(null));  // await null;
+  console.log("after await");
+})();

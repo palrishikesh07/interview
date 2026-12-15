@@ -31,7 +31,7 @@ function sendMessage(val){
 
 
 
-const sendMessageWithThrottling = throttleMessage(sendMessage, 2000)
+const sendMessageWithThrottling = throttleMessage(sendMessage, 5000)
 
 sendMessageWithThrottling("H")
 sendMessageWithThrottling("Hi")
@@ -40,7 +40,8 @@ sendMessageWithThrottling("Hi whats")
 
 setInterval(() => {
     sendMessageWithThrottling("Hi whatsApp")
-},100);
+    console.log("internal")
+},500);
 
 
 // sendMessage("H")
