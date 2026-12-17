@@ -1,10 +1,14 @@
 // Create a timer that starts only when the component is mounted.
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 
 const TimerStartComponent = () => {
     const [seconds, setSeconds] = useState(0);
 
 
+
+    useMemo(()=>{
+       
+    },[])
     const timer=()=>{
         
         const hours = Math.floor(seconds/ 3600)

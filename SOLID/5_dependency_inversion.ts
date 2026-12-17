@@ -1,6 +1,7 @@
 // High-level modules should depend on abstractions, not concrete implementations.
 // Depend on abstractions, not concrete classes.
 
+
 // ❌ Bad Example
 class MySQLDatabase {
     connect() {

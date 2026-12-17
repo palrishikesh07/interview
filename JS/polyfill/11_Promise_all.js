@@ -9,6 +9,9 @@ const promise3 = new Promise((resolve,reject)=>{
     //     resolve("foo");
     // }, 100);
 })
+const promiseFailed = new Promise((_,reject)=>{
+    reject("Custom failed promised")
+})
 
 // Promise.all([promise1,promise2,promise3]).then((value)=>{
 //     console.log(value);
@@ -43,9 +46,17 @@ Promise.customAll = function(values){
 }
 
 
-Promise.customAll([promise1]).then((value)=>{
+Promise.customAll([promise1,promise2]).then((value)=>{
     console.log(value);
 })
+
+
+// try {
+//   const [result1, result2, result3] = await Promise.customAll([promise1, promise2, promiseFailed])
+//   console.log(result1, result2, result3)
+// } catch (err) {
+//   console.error("customAll rejected:", err)
+// }
 
 
 
@@ -63,3 +74,24 @@ Promise.customAll = function(values){
     })
 }
 */
+
+
+Promise.customAllPr1 = function(values){
+    return new Promise((resolve, reject)=>{
+
+        const output= []
+        let completed  = 0
+
+        values.forEach((element,index)=>{
+            Promise.resolve(element)
+            .then(result=>{
+                output[index] = result;
+                completed++;
+                if(completed == values.length){
+                    resolve(output)
+                }
+            }).catch(reject)
+        })
+    })
+}
+

@@ -47,7 +47,7 @@ class NotificationFactory {
 //Client Code
 
 const factory = new NotificationFactory();
-const notification = factory.createNotification("email");
+const notification = factory.createNotification("sms");
 notification.send();
 
 

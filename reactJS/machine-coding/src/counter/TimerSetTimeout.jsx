@@ -13,9 +13,11 @@ const TimerSetTimeout = () => {
     },[count])
 
   return (
-    <div>
-        Count: {count}
-    </div>
+    <>
+    <h2>Page Header</h2>
+    <p>This is page content</p>
+    {count}
+    </>
   )
 }
 
