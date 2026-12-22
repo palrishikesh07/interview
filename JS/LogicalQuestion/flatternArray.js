@@ -37,3 +37,26 @@ function getFlatArray(arr){
 
 console.log(getFlatArray(nestedArray))
 
+
+
+function getFallterArrayRecursive(arr){
+    let result = []
+
+    for(let item of arr){
+        if(Array.isArray(item)){
+            result.push(...getFallterArrayRecursive(item))
+        }
+        else{
+            result.push(item);
+        }
+    }
+    return result;
+}
+
+console.log(getFallterArrayRecursive(nestedArray))
+
+
+// 49. Implement your own Promise.all.
+
+// 48. Write a retry function with exponential backoff in TypeScript.
+// 47. Write a debounce function in TypeScript.

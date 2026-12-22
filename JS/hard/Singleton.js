@@ -21,3 +21,23 @@ logger1.log("First Message");
 logger2.log("Second Message");
 
 console.log("True: ", logger1 === logger2);
+
+
+class Logger{
+    constructor(){
+
+        if(Logger.instance){
+            return Logger.instance
+        }
+
+        this.logs=[]
+        Logger.instance = this;
+    }
+
+    log(message){
+        this.logs.push(message)
+    }
+}
+
+const logger11 = new Logger()
+const logger22 = new Logger();

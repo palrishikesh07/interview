@@ -45,3 +45,32 @@ flatternArrObject(arr);
 
 console.log("new array: "+ JSON.stringify(newArr));
 console.log("new obj: "+ JSON.stringify(obj));
+
+
+
+const input = {
+  user: {
+    name: "John",
+    address: {
+      city: "Pune"
+    }
+  }
+};
+
+
+function getKeyObj(obj,parentkey = "",result={}){
+
+    for(let key in obj){
+       const newKey = parentkey ? `${parentkey}.${key}` : key ;
+
+       if(obj[key] !== null && typeof obj[key] === "object" && !Array.isArray(obj[key])){
+            getKeyObj(obj[key],newKey,result)
+       }
+       else{
+        result[newKey] = obj[key]
+       }
+    }
+    return result;
+}
+
+console.log(getKeyObj(input))

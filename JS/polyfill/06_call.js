@@ -1,4 +1,5 @@
 
+
 function printName(city, country) {
     console.log(`${this.firstName} ${this.lastName}, ${city} - ${country}`);
 }
@@ -35,21 +36,84 @@ Function.prototype.customCall = function (context, ...args) {
 
 }
 
-printName.customCall(myName, "Mumbai", "India");
+// printName.customCall(myName, "Mumbai", "India");
+
+
+
+const person={
+    name:"Raj"
+}
+
+function greet(city){
+    console.log(`Hello ${this.name} from ${city}`)
+}
+
+// Normal function call
+// greet("Bangalore") // Undefined
+
+// - We are calling greet() directly.
+// - JavaScript does not automatically set this to the person object.
+// - Therefore, this.name is undefined in strict mode
+
+// Function call using call()
+greet.call(person,"Mumbai")
+
+
+//Eg.2
+
+const employee1 = {
+    name: "Rahul",
+    introduce: function () {
+        console.log(`My name is ${this.name}`);
+    }
+};
+
+const employee2 = {
+    name:"Raj"
+}
+
+employee1.introduce() // Rahul
+
+employee1.introduce.call(employee2) // Raj
+
+
+
+const personObj = {
+    name: "Rahul"
+};
+
+function greetFn(){
+    console.log(this.name)
+}
+
+greetFn.call(personObj)
 
 
 
 
+function greetFn1(name) {
+    this.name = name;
+}
+
+function user1(name) {
+    greetFn1.call(this, name);
+}
+
+const result = new user1("Rahul");
+
+console.log(result.name);
 
 
-
-
-
-
-
-
-
-
+//Eg3
+function PersonDev(name) {
+  this.name = name;
+}
+function DeveloperDev(name, language) {
+  PersonDev.call(this, name); // inherits 'name'
+  this.language = language;
+}
+const dev = new DeveloperDev("Aarav", "JavaScript");
+console.log(dev); // { name: "Aarav", language: "JavaScript" }
 
 
 

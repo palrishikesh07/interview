@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scroll Event Without Throttling</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 3000px; /* Makes the page scrollable */
+      background: linear-gradient(to bottom, #f4f4f9, #cfd8dc);
+    }
+
+    .status-box {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 16px 20px;
+      background: #1e293b;
+      color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .status-box p {
+      margin: 6px 0;
+      font-size: 16px;
+    }
+
+    .hint {
+      padding-top: 160px;
+      padding-left: 20px;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="status-box">
+    <p>Scroll Count: <strong id="count">0</strong></p>
+    <p>Scroll Position (Y): <strong id="scrollY">0px</strong></p>
+  </div>
+
+  <div class="hint">
+    <h2>Scroll down to watch the event count jump rapidly!</h2>
+    <p>Open DevTools Console (F12) to see every single scroll event log.</p>
+  </div>
+
+  <!-- <script>
+    let scrollCount = 0;
+
+    const countEl = document.getElementById("count");
+    const scrollYEl = document.getElementById("scrollY");
+
+    // Raw scroll event listener (NO throttling)
+    window.addEventListener("scroll", () => {
+      scrollCount++;
+      const currentY = Math.round(window.scrollY);
+
+      // Runs on every single scroll event fired by the browser
+      countEl.textContent = scrollCount;
+      scrollYEl.textContent = currentY + "px";
+
+      console.log(`Scroll fired #${scrollCount} at Y = ${currentY}px`);
+    });
+  </script> -->
+
+
+  <script>
+  let scrollCount = 0;
+
+  const countEl = document.getElementById("count");
+  const scrollYEl = document.getElementById("scrollY");
+
+  // 1. Separate reusable throttle function
+  function throttle(fn, delay) {
+    let lastTime = 0;
+
+    return function (...args) {
+      const now = Date.now();
+
+      // Only run fn if enough time has passed since the last call
+      if (now - lastTime >= delay) {
+        lastTime = now;
+        fn.apply(this, args);
+      }
+    };
+  }
+
+  // 2. Your scroll handler logic
+  function handleScroll() {
+    scrollCount++;
+    const currentY = Math.round(window.scrollY);
+
+    countEl.textContent = scrollCount;
+    scrollYEl.textContent = currentY + "px";
+
+    console.log(`Throttled scroll fired #${scrollCount} at Y = ${currentY}px`);
+  }
+
+  // 3. Wrap handleScroll with throttle (runs at most once every 300ms)
+  window.addEventListener("scroll", throttle(handleScroll, 300));
+</script>
+
+
+
+</body>
+</html>

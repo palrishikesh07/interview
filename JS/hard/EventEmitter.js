@@ -7,14 +7,14 @@
 */
 
 
-const EventEmitter = require("events");
+import { EventEmitter } from "events";
 
 // Create EventEmitter object
 const emitter = new EventEmitter();
 
 // Register (Listen) for an event
 emitter.on("greet",(name)=>{
-    console.log(`Helloi ${name}`);
+    console.log(`Hello ${name}`);
 })
 
 // Trigger (Emit) the event
@@ -82,18 +82,21 @@ class MyEventEmitter {
     }
 }
 
-const sendWhatsAppMessage = (username) => console.log('WhatsApp Message ', username);
+// const sendWhatsAppMessage = (username) => console.log('WhatsApp Message ', username);
 
-const e = new MyEventEmitter();
-e.on('user:singup', (username) => console.log('User Signup ', username))
-e.on('user:singup', (username) => console.log('Sending Email ', username))
-// e.on('user:singup', sendWhatsAppMessage)
-e.once('user:singup', sendWhatsAppMessage)
-e.on('user:logout', (username) => console.log('Logout..... ', username))
+// const e = new MyEventEmitter();
+// e.on('user:singup', (username) => console.log('User Signup ', username))
+// e.on('user:singup', (username) => console.log('Sending Email ', username))
+// // e.on('user:singup', sendWhatsAppMessage)
+// e.once('user:singup', sendWhatsAppMessage)
+// e.on('user:logout', (username) => console.log('Logout..... ', username))
 
 
-e.emit('user:singup', 'HR 1')
-e.emit('user:singup', 'HR 2')
-// e.off('user:singup', sendWhatsAppMessage)
-e.emit('user:singup', 'HR 3')
-e.emit('user:logout', 'HR 1')
+// e.emit('user:singup', 'HR 1')
+// e.emit('user:singup', 'HR 2')
+// // e.off('user:singup', sendWhatsAppMessage)
+// e.emit('user:singup', 'HR 3')
+// e.emit('user:logout', 'HR 1')
+
+
+

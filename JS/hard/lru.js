@@ -59,3 +59,46 @@ lru.put(3, 30); // Removes key 2
 
 console.log(lru.get(2)); // -1
 console.log(lru.get(3)); // 30
+
+
+
+
+class LRUCache1{
+    constructor(capacity){
+        this.capacity = capacity;
+        this.cache = new Map()
+
+    }
+
+
+    get(key){
+        if(!this.cache.has(key)){
+            return -1;
+        }
+        const value = this.cache.get(key)
+
+        this.cache.delete(key);
+        this.cache.set(key,value)
+        return value;
+    }
+
+    put(key){
+        if(this.cache.has(key)){
+            this.cache.delete(key)
+        }
+        this.cache.set(key,value);
+
+        // Remove least recently used item
+        if(this.cache.size > this.capacity){
+            // Get first key 
+            const lruKey = this.cache.keys().next().value
+            this.cache.delete(lruKey)
+
+
+
+            // const lastKey = [...cache.keys()].pop();
+            // console.log(lastKey); // 3
+            // This is MRU
+        }
+    }
+}

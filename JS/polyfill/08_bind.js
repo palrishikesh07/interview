@@ -1,10 +1,12 @@
+//functionName.bind(thisArg, arg1, arg2);
+
 function printName(city, country, street=undefined) {
     console.log(`${this.firstName} ${this.lastName}, ${street || ""} ${city} - ${country}`);
 }
 
 const myName = {
     firstName: "Rishi",
-    lastName: "Pal"
+    lastName: "Pal" 
 }
 
 // Bind
@@ -24,5 +26,5 @@ Function.prototype.customBind=function(context,...args){
 }
 
 
-const result2 = printName.bind(myName,"Bangalore");
+const result2 = printName.customBind(myName,"Bangalore Wala");
 result2("India");
