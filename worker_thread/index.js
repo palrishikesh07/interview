@@ -1,4 +1,4 @@
-// Worker threads are used in Node.js to run CPU - intensive tasks in parallel threads so that the main event loop remains non - blocking.
+// Worker thread are used in Node.js to run CPU - intensive tasks in parallel threads so that the main event loop remains non - blocking.
 
 // 🎯 Interview Definition
 // Worker Thread

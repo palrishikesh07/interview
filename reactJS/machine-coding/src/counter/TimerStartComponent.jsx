@@ -5,10 +5,11 @@ const TimerStartComponent = () => {
     const [seconds, setSeconds] = useState(0);
 
 
-
     useMemo(()=>{
-       
-    },[])
+        fetch("aoi")
+    },[20])
+
+
     const timer=()=>{
         
         const hours = Math.floor(seconds/ 3600)

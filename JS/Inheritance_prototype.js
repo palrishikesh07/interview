@@ -20,4 +20,29 @@ console.log(`P3: `, p3.xp1);
 
 //
 console.log(`P1: `, p1.length);
+console.log(`P3: `, p3.length);
+
+
+const person={
+    greet(){
+        console.log("Hello world")
+    }
+}
+
+
+const user={
+    name:"Rishi"
+}
+
+
+// Inherit properties and methods
+Object.setPrototypeOf(user,person)
+
+
+console.log(user.name)
+user.greet();
+console.log(Object.getPrototypeOf(person))
+console.log(Object.getPrototypeOf(user))
+
+
 

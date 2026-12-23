@@ -10,6 +10,7 @@ import DesignPattern from './design_pattern/DesignPattern'
 import ComponentMount from './Interview/ComponentMount'
 import DebounceSearchComponent from './Interview/DebounceSearchComponent'
 import ThrottlingScrollComponent from './Interview/ThrottlingScrollComponent'
+import DropDownSelect from './Interview/DropDownSelect'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -24,7 +25,8 @@ function App() {
      
     {/* <ComponentMount/> */}
     {/* <DebounceSearchComponent/> */}
-    <ThrottlingScrollComponent/>
+    {/* <ThrottlingScrollComponent/> */}
+    <DropDownSelect/>
     </>
   )
 }
