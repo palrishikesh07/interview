@@ -2,7 +2,6 @@ import React, { useEffect, useState,useRef, useCallback } from 'react'
 
 const DropDownSelect = () => {
     const fruits = ["apple", "banana", "grapes", "orange", "custard apple"]
-    const [search, setSearch] = useState("");
     const [list, setListed] = useState(fruits);
 
     const timerRef = useRef(null);
@@ -11,7 +10,7 @@ const DropDownSelect = () => {
 
     useEffect(()=>{},[]) // component did mount
 
-    useEffect(()=>{},[search,list]) // component did update
+    useEffect(()=>{},[list]) // component did update
 
     useEffect(()=>{
         return ()=>{
@@ -33,7 +32,7 @@ const DropDownSelect = () => {
             const selectdFruit = fruits.filter(fruit => fruit.includes(value));
             setListed(selectdFruit);
         }, 1000)
-    }, [])
+    }, [fruits])
 
 
 

@@ -1,0 +1,28 @@
+// 3. Contains Duplicate II (LeetCode 219)
+
+// Problem: Given an integer array nums and an integer k, return true if there are two distinct indices i and j such that nums[i] == nums[j] and abs(i - j) <= k.
+
+// Pattern: Fixed-size window + Hash Set.
+// Approach: Maintain a Set of size at most k. If the current number is already in the set, return true. If the set exceeds size k, remove the oldest element (nums[i - k]).
+
+
+function containsNearbyDuplicate(nums, k) {
+    const window = new Set();
+
+    for(let i=0;i<nums.length; i++){
+
+        if(window.has(nums[i])) return true;
+
+        window.add(nums[i])
+
+        if(window.size > k){
+            window.delete(nums[i-k]);
+        }
+    }
+    return false;
+}
+
+
+
+const arr = [100, 200, 300, 400]
+const k = 2

@@ -1,5 +1,5 @@
 
-const arr = [1, 5, 3, 4, 2, 2];
+const arr = [1, 5, 3, 4, 2,5];
 
 // function findPairBruteForce(arr, target) {
 //     let found = 0;

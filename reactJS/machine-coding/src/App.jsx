@@ -11,6 +11,9 @@ import ComponentMount from './Interview/ComponentMount'
 import DebounceSearchComponent from './Interview/DebounceSearchComponent'
 import ThrottlingScrollComponent from './Interview/ThrottlingScrollComponent'
 import DropDownSelect from './Interview/DropDownSelect'
+import LocalStorage from './Interview/LocalStorage'
+import Ouput1 from './Interview/Ouput1'
+import WeatherComponent from './Interview/WeatherComponent'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -26,7 +29,10 @@ function App() {
     {/* <ComponentMount/> */}
     {/* <DebounceSearchComponent/> */}
     {/* <ThrottlingScrollComponent/> */}
-    <DropDownSelect/>
+    {/* <DropDownSelect/> */}
+    {/* <LocalStorage/> */}
+    {/* <Ouput1/> */}
+    <WeatherComponent/>
     </>
   )
 }

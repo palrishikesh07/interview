@@ -41,6 +41,7 @@ Object.setPrototypeOf(user,person)
 
 console.log(user.name)
 user.greet();
+
 console.log(Object.getPrototypeOf(person))
 console.log(Object.getPrototypeOf(user))
 

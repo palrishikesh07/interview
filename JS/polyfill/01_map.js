@@ -14,7 +14,8 @@ Array.prototype.customMap = function(callback){
     const n = arr.length;
 
     for(let i=0; i< n; i++){
-        result.push(callback(this[i],i,this));
+        result.push(callback(this[i]));
+        // result.push(callback(this[i],i,this));
     }
     return result;
 }
